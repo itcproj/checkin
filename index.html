@@ -30,7 +30,8 @@
   <h1 class="mt-4">出席簽到系統</h1>
   <!-- <hr> -->
   <br>
-  <div id="who">・選取google帳號登入</div>
+  <div id="who">・選取Google帳號登入</div>
+  <button id="switch" class="btn btn-outline-secondary btn-sm" style="display:none; font-size:16px; padding:4px 16px; margin-top:0" onclick="switchAccount()">切換Google帳號</button>
   <div id="gbtn" class="d-flex justify-content-center my-2"></div>
   <div id="manual">
     <br>
@@ -50,9 +51,22 @@
       idToken = resp.credential;
       var p = JSON.parse(decodeURIComponent(escape(atob(idToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
       document.getElementById('who').innerText = '帳號：' + p.email;
-      document.getElementById('gbtn').style.display = 'none';
+      document.getElementById('gbtn').style.visibility = 'hidden';
+      document.getElementById('gbtn').style.height = '0';
       document.getElementById('manual').style.display = 'none';
+      document.getElementById('switch').style.display = 'inline-block';
     }
+
+    function switchAccount() {
+      idToken = '';
+      document.getElementById('who').innerText = '請登入 Google 帳號';
+      document.getElementById('gbtn').style.visibility = 'visible';
+      document.getElementById('gbtn').style.height = '';
+      document.getElementById('manual').style.display = 'block';
+      document.getElementById('switch').style.display = 'none';
+      google.accounts.id.disableAutoSelect();
+    }
+
 
     function initGoogle() {
       if (!window.google || !google.accounts) { return setTimeout(initGoogle, 200); }
